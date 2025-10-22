@@ -16,24 +16,45 @@ import { useForm as useFormContext } from '../../contexts/FormContext';
 const PersonalDetailsStep = ({ onNext }) => {
   const { t } = useTranslation();
   const { formData, updateFormData } = useFormContext();
+  const hasLoadedData = React.useRef(false);
 
   const schema = yup.object({
     fullName: yup.string().required(t('validation.required')),
     dateOfBirth: yup.string().required(t('validation.required')),
     address: yup.string().required(t('validation.required')),
+    city: yup.string().required(t('validation.required')),
+    state: yup.string().required(t('validation.required')),
+    country: yup.string().required(t('validation.required')),
     nationalId: yup.string().required(t('validation.required')),
-    phoneNumber: yup.string().required(t('validation.required')),
+    phoneNumber: yup.string()
+      .required(t('validation.required'))
+      .matches(/^[\+]?[1-9][\d]{0,15}$/, t('validation.invalidPhone')),
     email: yup.string().email(t('validation.invalidEmail')).required(t('validation.required'))
   });
 
   const {
     register,
     handleSubmit,
-    formState: { errors }
+    formState: { errors },
+    reset
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: formData
   });
+
+  // Reset form when formData changes (e.g., on page reload)
+  React.useEffect(() => {
+    console.log('PersonalDetailsStep - formData changed:', formData);
+    // Only reset if there's actual data to load (not empty initial state)
+    const hasData = Object.values(formData).some(value => value && value.trim() !== '');
+    console.log('PersonalDetailsStep - hasData:', hasData);
+    
+    if (hasData && !hasLoadedData.current) {
+      console.log('PersonalDetailsStep - resetting form with data:', formData);
+      reset(formData);
+      hasLoadedData.current = true;
+    }
+  }, [formData, reset]);
 
   const onSubmit = (data) => {
     updateFormData(data);
@@ -178,6 +199,61 @@ const PersonalDetailsStep = ({ onNext }) => {
               helperText={errors.address?.message}
               InputProps={{
                 'aria-label': t('form.address')
+              }}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2
+                }
+              }}
+            />
+          </Box>
+        </Box>
+
+        {/* Row 4 */}
+        <Box sx={{ display: 'flex', gap: 3, flexDirection: { xs: 'column', sm: 'row' } }}>
+          <Box sx={{ flex: 1 }}>
+            <TextField
+              fullWidth
+              label={t('form.city')}
+              {...register('city')}
+              error={!!errors.city}
+              helperText={errors.city?.message}
+              InputProps={{
+                'aria-label': t('form.city')
+              }}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2
+                }
+              }}
+            />
+          </Box>
+          <Box sx={{ flex: 1 }}>
+            <TextField
+              fullWidth
+              label={t('form.state')}
+              {...register('state')}
+              error={!!errors.state}
+              helperText={errors.state?.message}
+              InputProps={{
+                'aria-label': t('form.state')
+              }}
+              sx={{
+                '& .MuiOutlinedInput-root': {
+                  borderRadius: 2
+                }
+              }}
+            />
+          </Box>
+          <Box sx={{ flex: 1 }}>
+            <TextField
+              fullWidth
+              label={t('form.country')}
+              {...register('country')}
+              error={!!errors.country}
+              helperText={errors.country?.message}
+              InputProps={{
+                'aria-label': t('form.country')
               }}
               sx={{
                 '& .MuiOutlinedInput-root': {

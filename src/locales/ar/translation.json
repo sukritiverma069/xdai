@@ -16,9 +16,14 @@
     "nationalId": "رقم الهوية الوطنية",
     "phoneNumber": "رقم الهاتف",
     "email": "البريد الإلكتروني",
+    "city": "المدينة",
+    "state": "الولاية",
+    "country": "البلد",
     "employmentStatus": "حالة التوظيف",
     "monthlyIncome": "الدخل الشهري",
     "dependents": "عدد المعالين",
+    "maritalStatus": "الحالة الاجتماعية",
+    "housingStatus": "حالة السكن",
     "financialHardship": "اوصف صعوباتك المالية",
     "assistanceNeeded": "ما نوع المساعدة التي تحتاجها؟",
     "additionalInfo": "معلومات إضافية"
@@ -29,6 +34,20 @@
     "selfEmployed": "يعمل لحسابه الخاص",
     "retired": "متقاعد",
     "student": "طالب"
+  },
+  "maritalStatus": {
+    "single": "أعزب",
+    "married": "متزوج",
+    "divorced": "مطلق",
+    "widowed": "أرمل",
+    "separated": "منفصل"
+  },
+  "housingStatus": {
+    "owned": "ملك",
+    "rented": "مستأجر",
+    "homeless": "بلا مأوى",
+    "livingWithFamily": "يعيش مع العائلة",
+    "temporary": "سكن مؤقت"
   },
   "buttons": {
     "back": "رجوع",

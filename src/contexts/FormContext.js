@@ -11,6 +11,9 @@ const initialState = {
     fullName: '',
     dateOfBirth: '',
     address: '',
+    city: '',
+    state: '',
+    country: '',
     nationalId: '',
     phoneNumber: '',
     email: '',
@@ -19,6 +22,8 @@ const initialState = {
     employmentStatus: '',
     monthlyIncome: '',
     dependents: '',
+    maritalStatus: '',
+    housingStatus: '',
     
     // Step 3: Assistance Details
     financialHardship: '',
@@ -75,9 +80,11 @@ export const FormProvider = ({ children }) => {
 
   useEffect(() => {
     const savedData = localStorage.getItem(STORAGE_KEY);
+    console.log('FormContext - Loading saved data:', savedData);
     if (savedData) {
       try {
         const parsedData = JSON.parse(savedData);
+        console.log('FormContext - Parsed data:', parsedData);
         dispatch({ type: 'LOAD_SAVED_DATA', payload: parsedData });
       } catch (error) {
         console.error('Error loading saved form data:', error);

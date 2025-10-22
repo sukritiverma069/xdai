@@ -16,9 +16,14 @@
     "nationalId": "National ID",
     "phoneNumber": "Phone Number",
     "email": "Email",
+    "city": "City",
+    "state": "State",
+    "country": "Country",
     "employmentStatus": "Employment Status",
     "monthlyIncome": "Monthly Income",
     "dependents": "Number of Dependents",
+    "maritalStatus": "Marital Status",
+    "housingStatus": "Housing Status",
     "financialHardship": "Describe your financial hardship",
     "assistanceNeeded": "What type of assistance do you need?",
     "additionalInfo": "Additional Information"
@@ -29,6 +34,20 @@
     "selfEmployed": "Self-Employed",
     "retired": "Retired",
     "student": "Student"
+  },
+  "maritalStatus": {
+    "single": "Single",
+    "married": "Married",
+    "divorced": "Divorced",
+    "widowed": "Widowed",
+    "separated": "Separated"
+  },
+  "housingStatus": {
+    "owned": "Owned",
+    "rented": "Rented",
+    "homeless": "Homeless",
+    "livingWithFamily": "Living with Family",
+    "temporary": "Temporary Housing"
   },
   "buttons": {
     "back": "Back",

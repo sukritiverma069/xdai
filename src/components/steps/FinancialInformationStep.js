@@ -22,7 +22,9 @@ const FinancialInformationStep = ({ onNext, onBack }) => {
   const schema = yup.object({
     employmentStatus: yup.string().required(t('validation.required')),
     monthlyIncome: yup.string().required(t('validation.required')),
-    dependents: yup.string().required(t('validation.required'))
+    dependents: yup.string().required(t('validation.required')),
+    maritalStatus: yup.string().required(t('validation.required')),
+    housingStatus: yup.string().required(t('validation.required'))
   });
 
   const {
@@ -30,11 +32,21 @@ const FinancialInformationStep = ({ onNext, onBack }) => {
     handleSubmit,
     formState: { errors },
     watch,
-    setValue
+    setValue,
+    reset
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: formData
   });
+
+  // Reset form when formData changes (e.g., on page reload)
+  React.useEffect(() => {
+    // Only reset if there's actual data to load (not empty initial state)
+    const hasData = Object.values(formData).some(value => value && value.trim() !== '');
+    if (hasData) {
+      reset(formData);
+    }
+  }, [formData, reset]);
 
   const onSubmit = (data) => {
     updateFormData(data);
@@ -42,6 +54,8 @@ const FinancialInformationStep = ({ onNext, onBack }) => {
   };
 
   const employmentStatus = watch('employmentStatus');
+  const maritalStatus = watch('maritalStatus');
+  const housingStatus = watch('housingStatus');
 
   return (
     <Box
@@ -136,17 +150,63 @@ const FinancialInformationStep = ({ onNext, onBack }) => {
             />
           </Box>
           <Box sx={{ flex: 1 }}>
-            {/* Empty field to maintain 2 fields per row */}
+            <FormControl fullWidth error={!!errors.maritalStatus}>
+              <InputLabel>{t('form.maritalStatus')}</InputLabel>
+              <Select
+                {...register('maritalStatus')}
+                label={t('form.maritalStatus')}
+                value={maritalStatus || ''}
+                onChange={(e) => setValue('maritalStatus', e.target.value)}
+                aria-label={t('form.maritalStatus')}
+                sx={{
+                  borderRadius: 2
+                }}
+              >
+                <MenuItem value="single">{t('maritalStatus.single')}</MenuItem>
+                <MenuItem value="married">{t('maritalStatus.married')}</MenuItem>
+                <MenuItem value="divorced">{t('maritalStatus.divorced')}</MenuItem>
+                <MenuItem value="widowed">{t('maritalStatus.widowed')}</MenuItem>
+                <MenuItem value="separated">{t('maritalStatus.separated')}</MenuItem>
+              </Select>
+              {errors.maritalStatus && (
+                <Typography variant="caption" color="error" sx={{ mt: 0.5, ml: 2 }}>
+                  {errors.maritalStatus.message}
+                </Typography>
+              )}
+            </FormControl>
           </Box>
         </Box>
 
         {/* Row 3 */}
         <Box sx={{ display: 'flex', gap: 3, flexDirection: { xs: 'column', sm: 'row' } }}>
           <Box sx={{ flex: 1 }}>
-            {/* Empty field to maintain 3 rows */}
+            <FormControl fullWidth error={!!errors.housingStatus}>
+              <InputLabel>{t('form.housingStatus')}</InputLabel>
+              <Select
+                {...register('housingStatus')}
+                label={t('form.housingStatus')}
+                value={housingStatus || ''}
+                onChange={(e) => setValue('housingStatus', e.target.value)}
+                aria-label={t('form.housingStatus')}
+                sx={{
+                  borderRadius: 2
+                }}
+              >
+                <MenuItem value="owned">{t('housingStatus.owned')}</MenuItem>
+                <MenuItem value="rented">{t('housingStatus.rented')}</MenuItem>
+                <MenuItem value="homeless">{t('housingStatus.homeless')}</MenuItem>
+                <MenuItem value="livingWithFamily">{t('housingStatus.livingWithFamily')}</MenuItem>
+                <MenuItem value="temporary">{t('housingStatus.temporary')}</MenuItem>
+              </Select>
+              {errors.housingStatus && (
+                <Typography variant="caption" color="error" sx={{ mt: 0.5, ml: 2 }}>
+                  {errors.housingStatus.message}
+                </Typography>
+              )}
+            </FormControl>
           </Box>
           <Box sx={{ flex: 1 }}>
-            {/* Empty field to maintain 3 rows */}
+            {/* Empty field to maintain 2 fields per row */}
           </Box>
         </Box>
       </Box>

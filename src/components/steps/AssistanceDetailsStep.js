@@ -32,11 +32,21 @@ const AssistanceDetailsStep = ({ onSubmit, onBack }) => {
     handleSubmit,
     formState: { errors },
     watch,
-    setValue
+    setValue,
+    reset
   } = useForm({
     resolver: yupResolver(schema),
     defaultValues: formData
   });
+
+  // Reset form when formData changes (e.g., on page reload)
+  React.useEffect(() => {
+    // Only reset if there's actual data to load (not empty initial state)
+    const hasData = Object.values(formData).some(value => value && value.trim() !== '');
+    if (hasData) {
+      reset(formData);
+    }
+  }, [formData, reset]);
 
   const onFormSubmit = (data) => {
     updateFormData(data);
